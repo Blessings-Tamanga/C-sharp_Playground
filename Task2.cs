@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace Book
 {
@@ -42,6 +42,37 @@ namespace Book
 
                 default:
                     return false;
+            }
+        }
+
+        static void Main(string[] args)
+        {
+            Book[] books = new Book[4];
+
+            for (int i = 0; i < 4; i++)
+            {
+                books[i] = new Book();
+            }
+
+            Console.WriteLine("Search by (title / author / isbn / genre):");
+            string searchBy = Console.ReadLine() ?? "";
+
+            Console.WriteLine("Enter search text:");
+            string query = Console.ReadLine() ?? "";
+
+            bool found = false;
+            for (int i = 0; i < 4; i++)
+            {
+                if (books[i].Matches(searchBy, query))
+                {
+                    Console.WriteLine("Book: " + books[i].title + " | " + books[i].author_name + " | " + books[i].isbn + " | " + books[i].genre);
+                    found = true;
+                }
+            }
+
+            if (!found)
+            {
+                Console.WriteLine("No matching book found");
             }
         }
     }
